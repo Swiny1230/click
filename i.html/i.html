@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>이미지 바꾸기 + 클릭 횟수</title>
+  <style>
+    body {
+      text-align: center;
+      margin-top: 50px;
+    }
+    img {
+      width: 300px;
+      height: auto;
+      cursor: pointer;
+    }
+    #clickCount {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <img id="gojoImage" src="고죠.jpg" alt="고죠" onclick="switchImage()" />
+  <div id="clickCount">클릭 횟수: 0</div>
+
+  <script>
+    const image = document.getElementById("gojoImage");
+    const clickCountDiv = document.getElementById("clickCount");
+
+    let count = 0;
+
+    function switchImage() {
+      const originalSrc = "고죠.jpg";
+      const flashSrc = "고죠1.png";
+
+      // 클릭 횟수 증가 및 표시 업데이트
+      count++;
+      clickCountDiv.textContent = `클릭 횟수: ${count}`;
+
+      // 이미지 바꾸기
+      image.src = flashSrc;
+
+      setTimeout(() => {
+        image.src = originalSrc;
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>
